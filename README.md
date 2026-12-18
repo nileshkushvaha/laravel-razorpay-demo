@@ -1,10 +1,37 @@
 # Laravel Razorpay demo
 
-A small Laravel 13 app that takes a Razorpay **test** payment from start to finish: order, checkout, signature check, webhook and refund, with Pest tests.
+A small Laravel app that takes a Razorpay **test** payment from start to finish. **A payment is marked paid only when Razorpay has really captured the money, and only once.**
 
-No Razorpay SDK is used. The whole API client is one short class: [`app/Services/Razorpay.php`](app/Services/Razorpay.php).
+![Laravel 13](https://img.shields.io/badge/Laravel-13-16213c) ![PHP 8.3 or newer](https://img.shields.io/badge/PHP-8.3%2B-16213c) ![Pest 4](https://img.shields.io/badge/Pest-4-16213c) ![27 tests](https://img.shields.io/badge/tests-27-16213c) [![MIT licence](https://img.shields.io/badge/licence-MIT-1f46c8)](LICENSE)
 
-## What it shows
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/dark.png">
+  <img src="docs/light.png" alt="Three till receipts: the checkout, a payment that waits for confirmation, and a payment stamped as paid with its refund command.">
+</picture>
+
+<sub>The screenshots use sample data.</sub>
+
+- **Complete:** order, checkout, signature check, webhook and refund
+- **Safe to repeat:** the same webhook twice, or in the wrong order, changes nothing
+- **No SDK:** the whole API client is one short class, [`app/Services/Razorpay.php`](app/Services/Razorpay.php)
+- **Test mode only:** it refuses live keys, so no real money can move
+
+## How a payment moves
+
+```mermaid
+flowchart TD
+    A[Order created] -->|Customer pays| B{Signature valid?}
+    B -->|No| C[Refused]
+    B -->|Yes| D{Money captured?}
+    D -->|Yes| E[Paid]
+    D -->|Not yet| F[Waiting for the webhook]
+    F -->|payment.captured| E
+    E -->|Full refund| G[Refunded]
+```
+
+The webhook also covers the customer who closes the browser right after paying.
+
+## Where each step is
 
 | Step | Where | What to notice |
 | --- | --- | --- |
@@ -67,7 +94,7 @@ The payment id is shown on the payment page. Refunds are a command and not a web
 composer test
 ```
 
-The tests never call Razorpay, so they need no account.
+The tests never call Razorpay, so they need no account. They cover changed prices, wrong signatures, repeated and late webhooks, partial refunds and an unreachable Razorpay.
 
 ## Before you use this in production
 

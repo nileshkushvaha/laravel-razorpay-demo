@@ -8,6 +8,11 @@ use RuntimeException;
 
 class Razorpay
 {
+    public function hasTestKey(): bool
+    {
+        return str_starts_with((string) config('services.razorpay.key'), 'rzp_test_');
+    }
+
     /** @return array<string, mixed> */
     public function createOrder(int $amount, string $currency): array
     {
@@ -57,14 +62,12 @@ class Razorpay
 
     private function http(): PendingRequest
     {
-        $key = (string) config('services.razorpay.key');
-
-        if (! str_starts_with($key, 'rzp_test_')) {
+        if (! $this->hasTestKey()) {
             throw new RuntimeException('This demo only accepts Razorpay test keys (rzp_test_...).');
         }
 
         return Http::baseUrl('https://api.razorpay.com/v1')
-            ->withBasicAuth($key, (string) config('services.razorpay.secret'))
+            ->withBasicAuth((string) config('services.razorpay.key'), (string) config('services.razorpay.secret'))
             ->acceptJson()
             ->timeout(15);
     }

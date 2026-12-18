@@ -17,9 +17,9 @@ class PaymentController extends Controller
 
     private const CURRENCY = 'INR';
 
-    public function create(): View
+    public function create(Razorpay $razorpay): View
     {
-        return view('checkout', ['amount' => self::AMOUNT]);
+        return view('checkout', ['amount' => self::AMOUNT, 'ready' => $razorpay->hasTestKey()]);
     }
 
     public function store(Razorpay $razorpay): RedirectResponse

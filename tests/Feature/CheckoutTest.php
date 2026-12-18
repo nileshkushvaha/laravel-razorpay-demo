@@ -84,3 +84,22 @@ it('shows the pay button only while a payment is open', function () {
     $payment->markPaid('pay_1');
     $this->get(route('payments.show', $payment))->assertOk()->assertDontSee('Pay now');
 });
+
+it('asks for test keys instead of failing later', function () {
+    $this->get('/')->assertOk()->assertSee('Continue to payment');
+
+    config(['services.razorpay.key' => null]);
+    $this->get('/')->assertOk()->assertSee('Add your Razorpay test keys')->assertDontSee('Continue to payment');
+});
+
+it('shows the refund command only for a paid payment', function () {
+    $payment = pendingPayment();
+    $command = "payments:refund {$payment->id}";
+    $this->get(route('payments.show', $payment))->assertDontSee($command);
+
+    $payment->markPaid('pay_1');
+    $this->get(route('payments.show', $payment))->assertSee($command)->assertSee('Payment captured');
+
+    $payment->markRefunded('pay_1');
+    $this->get(route('payments.show', $payment))->assertDontSee($command)->assertSee('Money sent back');
+});
