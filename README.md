@@ -2,7 +2,7 @@
 
 A small Laravel app that takes a Razorpay **test** payment from start to finish. **A payment is marked paid only when Razorpay has really captured the money, and only once.**
 
-![Laravel 13](https://img.shields.io/badge/Laravel-13-16213c) ![PHP 8.3 or newer](https://img.shields.io/badge/PHP-8.3%2B-16213c) ![Pest 4](https://img.shields.io/badge/Pest-4-16213c) [![27 tests](https://img.shields.io/github/actions/workflow/status/nileshkushvaha/laravel-razorpay-demo/tests.yml?branch=main&label=27%20tests)](https://github.com/nileshkushvaha/laravel-razorpay-demo/actions/workflows/tests.yml) [![MIT licence](https://img.shields.io/badge/licence-MIT-1f46c8)](LICENSE)
+![Laravel 13](https://img.shields.io/badge/Laravel-13-16213c) ![PHP 8.3 or newer](https://img.shields.io/badge/PHP-8.3%2B-16213c) ![Pest 4](https://img.shields.io/badge/Pest-4-16213c) ![27 tests](https://img.shields.io/badge/tests-27-16213c) [![MIT licence](https://img.shields.io/badge/licence-MIT-1f46c8)](LICENSE)
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/dark.png">
